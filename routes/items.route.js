@@ -1,5 +1,5 @@
 import express from 'express';
-import { getAllItems, getItemById } from '../services/items.service.js';
+import { getAllItems, getItemById, createItem, updateItemById, deleteItemById } from '../services/items.service.js';
 
 export const Itemsrouter = express.Router();
 

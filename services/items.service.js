@@ -1,7 +1,11 @@
 import { pool } from "../database/connection.js";
 
 export async function getAllItems() {
-  const [rows] = await pool.query('SELECT * FROM items');
+  const [rows] = await pool.query(`
+    SELECT items.*, cities.name AS city_name
+    FROM items
+    INNER JOIN cities ON items.city_id = cities.id
+  `);
   return rows;
 }
 
